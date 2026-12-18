@@ -1,11 +1,12 @@
-import Link from "next/link";
+import showcaseProjects from "@/data/showcaseProjects.json";
 import { getGithubRepos } from "../../lib/getGithubRepos";
-import GithubCard from "../components/GithubCard/GithubCard";
-import ShowcaseCard from "../components/ShowcaseCard/ShowcaseCard";
+import BackLink from "../components/BackLink";
+import ProjectCard from "../components/ProjectCard/ProjectCard";
 
 export const metadata = {
-  title: "Projects",
-  description: "Projects of JonathanBytes website",
+  title: "Proyectos",
+  description:
+    "Proyectos de Jonathan Cardona: aplicaciones web, sistemas de monitoreo ambiental y proyectos de código abierto.",
 };
 
 const projectsNames = [
@@ -15,60 +16,8 @@ const projectsNames = [
   "LearningDB",
 ];
 
-const showcaseProjects = [
-  {
-    name: "Totally Biased",
-    slug: "totally-biased",
-    html_url: "https://github.com/JonathanBytes/totally-biased",
-    homepage: "https://rank.jonathanbytes.com",
-    description:
-      "A subjective sort app to rank by taste, bias and gut instinct.",
-    language: "TypeScript",
-    topics: [
-      "nextjs",
-      "react",
-      "ranking",
-      "sortable",
-      "clerk",
-      "convex",
-      "tailwindcss",
-    ],
-    stargazers_count: 1,
-    forks_count: 1,
-  },
-  {
-    name: "SATMA",
-    slug: "satma",
-    homepage: "https://devsatmadokploy.jonathanbytes.com",
-    description:
-      "Early Warning and Environmental Monitoring System for real-time hydrological data and automated alerts.",
-    language: "TypeScript",
-    topics: [
-      "nextjs",
-      "fastapi",
-      "environmental-monitoring",
-      "real-time",
-      "geospatial",
-      "docker",
-    ],
-  },
-  {
-    name: "Climaware",
-    slug: "climaware",
-    homepage: "https://climaware.jonathanbytes.com",
-    description:
-      "Real-time environmental monitoring system with Firebase integration and IoT sensors.",
-    language: "TypeScript",
-    topics: [
-      "nextjs",
-      "react",
-      "firebase",
-      "iot",
-      "esp32",
-      "real-time-monitoring",
-    ],
-  },
-];
+const HEADING_CLASS = "mt-4 mb-6 text-center font-bold text-2xl text-primary";
+const LIST_CLASS = "flex w-full flex-wrap justify-center gap-4";
 
 export default async function Projects() {
   const repos = await getGithubRepos(projectsNames);
@@ -76,37 +25,30 @@ export default async function Projects() {
   return (
     <main>
       <h1>Proyectos</h1>
-      <p />
 
-      {/* Showcase Projects Section */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold text-[var(--color-primary)] mb-6 text-center">
-          Featured Projects
-        </h2>
-        <div className="flex gap-4 flex-wrap items-center justify-center w-full">
+      <section className="mt-4 mb-12">
+        <h2 className={HEADING_CLASS}>Proyectos destacados</h2>
+        <ul className={LIST_CLASS}>
           {showcaseProjects.map((project) => (
-            <ShowcaseCard project={project} key={project.slug} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              href={`/projects/showcase/${project.slug}`}
+            />
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* GitHub Projects Section */}
       <section>
-        <h2 className="text-2xl font-bold text-[var(--color-primary)] mb-6 text-center">
-          Open Source Projects
-        </h2>
-        <div className="flex gap-4 flex-wrap items-center justify-center w-full">
+        <h2 className={HEADING_CLASS}>Proyectos de código abierto</h2>
+        <ul className={LIST_CLASS}>
           {repos.map((repo) => (
-            <GithubCard repo={repo} key={repo.id} />
+            <ProjectCard key={repo.id} project={repo} />
           ))}
-        </div>
+        </ul>
       </section>
 
-      <p />
-      <Link href="/" className="btn">
-        Volver
-      </Link>
-      <p />
+      <BackLink />
     </main>
   );
 }

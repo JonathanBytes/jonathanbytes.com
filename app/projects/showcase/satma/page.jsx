@@ -9,10 +9,9 @@ export const metadata = {
 };
 
 export default function SATMAPage() {
-  // Manual repo data since the repository is private
+  // Manual repo data since the repository is private (no public source link)
   const repoData = {
     name: "SATMA",
-    html_url: "#",
     homepage: "https://devsatmadokploy.jonathanbytes.com",
     description:
       "Sistema de Alertas Tempranas y Monitoreo Ambiental - High-performance environmental monitoring platform",
@@ -34,9 +33,9 @@ export default function SATMAPage() {
   };
 
   return (
-    <main>
+    <>
       <ShowcaseHero repo={repoData} customName={"SATMA"} />
-      <p>
+      <p lang="en">
         SATMA (Sistema de Alertas Tempranas y Monitoreo Ambiental) is a
         cutting-edge environmental monitoring platform that provides critical
         hydrological data, station monitoring, and automated alerts for
@@ -44,24 +43,24 @@ export default function SATMAPage() {
         delivers real-time insights with enterprise-grade performance and
         security.
       </p>
-      <div className="w-full md:w-2/3 block mx-auto my-12">
+      <div lang="en" className="w-full md:w-2/3 block mx-auto my-12">
         <Image
           src="/assets/projects/satma-dashboard.webp"
           alt="SATMA Dashboard"
           width={944}
           height={500}
-          className="rounded-2xl border border-[var(--color-altbg)] grayscale-[80%] hover:grayscale-0 transition-all duration-500 shadow-xl"
+          className="rounded-2xl border border-altbg grayscale-[80%] hover:grayscale-0 transition-all duration-500 shadow-xl"
         />
       </div>
 
-      <div className="space-y-24 max-w-4xl mx-auto">
+      <div lang="en" className="space-y-24 max-w-4xl mx-auto">
         {/* Interactive Geospatial Monitoring Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Interactive Geospatial Monitoring
             </h2>
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
+            <div className="space-y-4 text-lg/normal text-foreground opacity-90">
               <p>
                 <strong>Real-time Map Interface:</strong> High-performance
                 station visualization using Leaflet with custom marker
@@ -80,7 +79,7 @@ export default function SATMAPage() {
               </p>
             </div>
           </div>
-          <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/satma-mobile-map-stations.webp"
               alt="Interactive Map with Stations"
@@ -94,10 +93,10 @@ export default function SATMAPage() {
         {/* Advanced Data Visualization Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center md:flex-row-reverse">
           <div className="md:order-2 space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Advanced Data Visualization
             </h2>
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
+            <div className="space-y-4 text-lg/normal text-foreground opacity-90">
               <p>
                 <strong>High-Frequency Charts:</strong> Integration with
                 Lightweight Charts (TradingView) for smooth, high-performance
@@ -116,7 +115,7 @@ export default function SATMAPage() {
               </p>
             </div>
           </div>
-          <div className="md:order-1 rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="md:order-1 rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/satma-advanced-charts.webp"
               alt="Advanced Charts Interface"
@@ -130,10 +129,10 @@ export default function SATMAPage() {
         {/* Environmental Bulletins Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Environmental Bulletins
             </h2>
-            <ul className="list-disc pl-5 space-y-2 text-[var(--color-foreground)] opacity-90">
+            <ul className="list-disc pl-5 space-y-2 text-foreground opacity-90">
               <li>Explorer interface with file-tree navigation</li>
               <li>Seamless document viewing and management</li>
               <li>Cloudflare R2 integration for scalable, secure storage</li>
@@ -141,7 +140,7 @@ export default function SATMAPage() {
               <li>Version control and historical archive access</li>
             </ul>
           </div>
-          <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/satma-file-explorer.webp"
               alt="File Explorer Interface"
@@ -155,10 +154,10 @@ export default function SATMAPage() {
         {/* Enterprise Security Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center md:flex-row-reverse">
           <div className="md:order-2 space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Enterprise-Grade Security
             </h2>
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
+            <div className="space-y-4 text-lg/normal text-foreground opacity-90">
               <p>
                 <strong>Better Auth Integration:</strong> Modern authentication
                 workflows including email/password, password reset, and
@@ -176,7 +175,7 @@ export default function SATMAPage() {
               </p>
             </div>
           </div>
-          <div className="md:order-1 rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="md:order-1 rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/satma-user-manager.webp"
               alt="User Management Dashboard"
@@ -190,16 +189,16 @@ export default function SATMAPage() {
         {/* Mobile Experience Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Responsive Mobile Experience
             </h2>
-            <ul className="list-disc pl-5 space-y-2 text-[var(--color-foreground)] opacity-90">
+            <ul className="list-disc pl-5 space-y-2 text-foreground opacity-90">
               <li>Fully responsive design optimized for field work</li>
               <li>Touch-optimized chart interactions</li>
               <li>Mobile-first map navigation</li>
             </ul>
           </div>
-          <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/satma-mobile-charts.webp"
               alt="Mobile Charts Interface"
@@ -211,17 +210,17 @@ export default function SATMAPage() {
         </section>
 
         {/* Technical Stack Section */}
-        <section className="bg-[var(--color-altbg)] rounded-2xl p-8 space-y-6">
-          <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+        <section className="bg-altbg rounded-2xl p-8 space-y-6">
+          <h2 className="text-3xl font-bold text-primary text-center">
             Modern Tech Stack
           </h2>
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Frontend (Modern & Fast)
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>React 19 & Next.js 16 with App Router</li>
                 <li>Bun for fast package management</li>
                 <li>Tailwind CSS v4 with JIT engine</li>
@@ -234,10 +233,10 @@ export default function SATMAPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Backend (Robust & Scalable)
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>Python 3.12 with FastAPI</li>
                 <li>SQLAlchemy & Asyncmy for async DB</li>
                 <li>Pandas & NumPy for data processing</li>
@@ -248,10 +247,10 @@ export default function SATMAPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Infrastructure
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>Docker</li>
                 <li>MySQL relational database</li>
                 <li>Railway/Fly.io deployment ready</li>
@@ -259,10 +258,10 @@ export default function SATMAPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Developer Experience
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>End-to-end type safety</li>
                 <li>Optimized build workflows</li>
                 <li>Scalable architecture</li>
@@ -274,17 +273,17 @@ export default function SATMAPage() {
 
         {/* Architecture Section */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-bold text-[var(--color-primary)] text-center">
+          <h2 className="text-3xl font-bold text-primary text-center">
             Architecture Overview
           </h2>
-          <div className="bg-[var(--color-altbg)] rounded-2xl p-8">
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
-              <p className="text-center mb-6">
+          <div className="bg-altbg rounded-2xl p-8">
+            <div className="space-y-4 text-foreground opacity-90">
+              <p className="text-lg/normal text-center mb-6">
                 <strong>Multi-Service Containerized Architecture</strong>
               </p>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[var(--color-primary)]">
+                  <h4 className="font-semibold text-primary text-center">
                     Frontend Layer
                   </h4>
                   <ul className="text-sm space-y-1">
@@ -295,7 +294,7 @@ export default function SATMAPage() {
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[var(--color-primary)]">
+                  <h4 className="font-semibold text-primary text-center">
                     Backend Layer
                   </h4>
                   <ul className="text-sm space-y-1">
@@ -306,7 +305,7 @@ export default function SATMAPage() {
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-[var(--color-primary)]">
+                  <h4 className="font-semibold text-primary text-center">
                     Data Layer
                   </h4>
                   <ul className="text-sm space-y-1">
@@ -323,10 +322,10 @@ export default function SATMAPage() {
         {/* User Management */}
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               User & Profile Management
             </h2>
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
+            <div className="space-y-4 text-lg/normal text-foreground opacity-90">
               <p>
                 <strong>Comprehensive User Profiles:</strong> Full-featured user
                 management system with customizable profiles, avatar uploads,
@@ -343,7 +342,7 @@ export default function SATMAPage() {
               </p>
             </div>
           </div>
-          <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/satma-edit-profile.webp"
               alt="Edit Profile Interface"
@@ -356,45 +355,45 @@ export default function SATMAPage() {
 
         {/* Use Cases Section */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-bold text-[var(--color-primary)] text-center">
+          <h2 className="text-3xl font-bold text-primary text-center">
             Use Cases
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Flood Early Warning
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Monitor water levels and flow rates in real-time to provide
                 early warnings for potential flooding events, enabling timely
                 evacuations and disaster preparedness.
               </p>
             </div>
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Water Resource Management
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Track water availability, quality, and distribution across
                 multiple intake points (bocatomas) for optimal resource
                 allocation and conservation planning.
               </p>
             </div>
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Hydroelectric Operations
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Monitor flow rates and water levels critical for hydroelectric
                 plant operations, ensuring optimal power generation while
                 maintaining safety standards.
               </p>
             </div>
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Environmental Research
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Collect and analyze long-term hydrological data for
                 environmental studies, climate change research, and ecosystem
                 health assessment across multiple monitoring stations.
@@ -403,6 +402,6 @@ export default function SATMAPage() {
           </div>
         </section>
       </div>
-    </main>
+    </>
   );
 }
