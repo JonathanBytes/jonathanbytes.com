@@ -1,79 +1,33 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
-import BlogCard from "@/app/components/BlogCard/BlogCard";
-import { Search } from "@/app/components/Search/Search";
-import SelectMenu from "@/app/components/SelectMenu/SelectMenu";
+import BackLink from "@/app/components/BackLink";
+import PostList from "@/app/components/PostList/PostList";
 import categories from "@/data/categories.json";
 import rawPosts from "@/data/rawPosts.json";
-import {
-  categoriesAscending,
-  categoriesDescending,
-  filteredPostsByCategory,
-  old,
-  recent,
-  titleAscending,
-  titleDescending,
-} from "@/lib/sortPosts";
+import { filteredPostsByCategory } from "@/lib/sortPosts";
 
-const sortOptions = {
-  recent,
-  old,
-  titleAscending,
-  titleDescending,
-  categoriesAscending,
-  categoriesDescending,
-};
+// Only the categories in categories.json exist; any other slug is a 404.
+export const dynamicParams = false;
 
-const Blog = ({ params }) => {
-  const [selectedCategory, setSelectedCategory] = useState(null);
-  const [sortBy, setSortBy] = useState("recent");
+export function generateStaticParams() {
+  return Object.keys(categories).map((slug) => ({ slug }));
+}
 
-  useEffect(() => {
-    params.then((resolvedParams) => {
-      setSelectedCategory(resolvedParams.slug);
-    });
-  }, [params]);
+const topicOf = (slug) => categories[slug].display.toLowerCase();
 
-  const initialPosts = useMemo(
-    () =>
-      selectedCategory
-        ? filteredPostsByCategory(selectedCategory, rawPosts)
-        : rawPosts,
-    [selectedCategory],
-  );
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  return {
+    title: `Posts sobre ${topicOf(slug)}`,
+    description: `Posts del blog sobre ${topicOf(slug)}.`,
+  };
+}
 
-  const sortedPosts = useMemo(
-    () => (sortBy ? sortOptions[sortBy](initialPosts) : initialPosts),
-    [sortBy, initialPosts],
-  );
-
-  if (!selectedCategory) {
-    return <p>Loading...</p>;
-  }
-
+export default async function CategoryPage({ params }) {
+  const { slug } = await params;
   return (
     <>
-      <h1>Posts sobre {categories[selectedCategory].display.toLowerCase()}</h1>
-      <div className="w-full flex justify-end mb-4 gap-2 items-center">
-        <Search />
-        <SelectMenu onSortingChange={setSortBy} />
-      </div>
-      <ul className="blog-list" style={{ paddingLeft: 0 }}>
-        {sortedPosts.map((post) => (
-          <BlogCard
-            key={post.slug}
-            slug={`/post/${post.slug}`}
-            image={post.image}
-            date={post.date}
-            title={post.title}
-            description={post.description}
-            categories={post.categories}
-          />
-        ))}
-      </ul>
+      <h1>Posts sobre {topicOf(slug)}</h1>
+      <PostList posts={filteredPostsByCategory(slug, rawPosts)} />
+      <BackLink href="/blog" />
     </>
   );
-};
-
-export default Blog;
+}

@@ -1,6 +1,7 @@
 export const metadata = {
   title: "Blog",
-  description: "JonathanBytes's blog",
+  description:
+    "Posts de Jonathan Cardona sobre programación, astronomía, música, senderismo y más.",
 };
 
 export default function BlogLayout({ children }) {
