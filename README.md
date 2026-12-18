@@ -2,9 +2,9 @@
 
 This is the source code of my personal website [JonathanBytes.com](https://jonathanbytes.com).
 
-The website is built using Next.js and features a blog, projects, and a gallery section. The blog posts are written in Markdown and rendered using MDX, Rehype and Remark plugins. The blog also features a search bar powered by Algolia DocSearch.
+The website is built using Next.js and features a blog, projects, and a gallery section. The blog posts are MDX files in `content/posts/` (the file name is the post's URL slug) and are rendered using MDX, Rehype and Remark plugins. The blog also features a search bar powered by Algolia DocSearch.
 
-Also, the website supports dark mode and colorthemes for the entire website including code blocks. (Gruvbox and Catppuccin dark and light) With the ability to save the preference as a cookie.
+Also, the website supports dark mode and colorthemes for the entire website including code blocks. (Gruvbox and Catppuccin dark and light) The preference is saved in localStorage and applied before the first paint, so every page can be statically rendered.
 
 ## TODO
 
@@ -14,7 +14,7 @@ Also, the website supports dark mode and colorthemes for the entire website incl
 - [ ] Gallery Page
 - [ ] Sitemap
 - [ ] Rework Landing Page Add Latest Post Overview, Favorite and latest Project Overview, Etc...
-- [ ] Sync The Mobile And Desktop ThemeSwitch
+- [x] Sync The Mobile And Desktop ThemeSwitch
 - [ ] Comments Section On Blog Posts (maybe Using Disqus)
 - [ ] Contact Page
 - [ ] OpenGraph Protocol For The Entire Web (landing, Projects, Gallery, Blog, And Posts)

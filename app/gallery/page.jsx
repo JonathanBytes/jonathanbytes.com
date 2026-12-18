@@ -1,11 +1,11 @@
-import Link from "next/link";
+import BackLink from "../components/BackLink";
 
 export const metadata = {
-  title: "Gallery",
-  description: "Gallery of JonathanBytes website",
+  title: "Galería",
+  description: "Galería de imágenes de JonathanBytes.",
 };
 
-export default function Projects() {
+export default function Gallery() {
   return (
     <main>
       <h1>Galería :3</h1>
@@ -13,11 +13,7 @@ export default function Projects() {
         Esto es un place holder. En esta ruta planeo poner una colección de
         imágenes que me gusten y representen (abrán muchas de mi gatita :D)
       </p>
-      <p />
-      <Link href="/" className="btn">
-        Volver
-      </Link>
-      <p />
+      <BackLink />
     </main>
   );
 }

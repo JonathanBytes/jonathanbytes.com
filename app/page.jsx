@@ -1,31 +1,26 @@
 import Hero from "./components/Hero";
 import { Hearth } from "./components/Icons";
 
-// import { useEffect } from 'react'
-// const hello = 'hello'
-
 export const metadata = {
-  title: "JonathanBytes",
-  description: "Landing page of JonathanBytes personal website",
+  description:
+    "Sitio personal de Jonathan Cardona: blog, proyectos y otras cosas que me apasionan.",
 };
-// useEfffec((){})
 
 export default function Index() {
   return (
     <>
       <Hero />
       <main>
-        <div className="flex flex-col justify-center items-center text-center max-w-sm mx-auto px-4 mb-16 gap-2">
+        <div className="mx-auto mb-20 flex max-w-sm flex-col items-center justify-center gap-2 px-4 text-center">
           <i>
             <Hearth className="w-10 hover:fill-accent" />
           </i>
-          <h2 className="m-0">¡Saludos, cibernauta!</h2>
-          <p className="m-0">
+          <h2 className="m-0 font-medium">¡Saludos, cibernauta!</h2>
+          <p className="m-0 text-lg/normal">
             Bienvenido a mi pequeño rincón en línea. Un pedacito de mi mundo en
             la web.
           </p>
         </div>
-        <p />
       </main>
     </>
   );
