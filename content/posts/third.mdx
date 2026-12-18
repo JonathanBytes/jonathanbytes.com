@@ -9,22 +9,6 @@ description: 'Post to showcase Markdown styles'
 categories: ['math','code']
 authors: { name: 'Jonathan Cardona Ramírez' }
 ---
-export async function generateMetadata(parent) {
-  const previousImages = (await parent).openGraph?.images || []
-  return {
-    title: frontmatter.title,
-    description: frontmatter.description,
-    category: frontmatter.categories,
-    authors: frontmatter.authors,
-    openGraph: {
-      images: [frontmatter.image.src, ...previousImages],
-    },
-  }
-}
-
-import PostHead from '../../components/PostHead.jsx'
-
-<PostHead frontmatter={frontmatter}/>
 
 ## Contenido
 

@@ -1,17 +1,15 @@
-import rawPosts from "@/data/rawPosts.json";
 import { Clock } from "./Icons";
 
-const ReadTime = ({ title }) => {
-  const post = rawPosts.filter((item) => item.title === title)[0];
-  const readTime = post.readTime.text;
-  const words = post.readTime.words;
+// `readTime` is the reading-time object stored for each post in rawPosts.json.
+const ReadTime = ({ readTime }) => {
+  if (!readTime) return null;
   return (
     <p
-      className="text-sm opacity-50 m-0 inline-flex items-center gap-1 text-left h-4"
-      title={`${words} palabras`}
+      className="m-0 inline-flex h-4 items-center gap-1 text-left text-sm opacity-50"
+      title={`${readTime.words} palabras`}
     >
       <Clock className="w-4" />
-      {readTime}
+      {readTime.text}
     </p>
   );
 };
