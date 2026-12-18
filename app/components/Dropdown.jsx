@@ -1,36 +1,73 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
 import { DownArrow } from "./Icons";
 import ListItemLink from "./ListItemLink";
+import { useDismiss } from "./useDismiss";
 
-const Dropdown = ({ type, onClick }) => {
+// Desktop: a popup that opens on hover, or on click/Enter for touch and
+// keyboard users. Mobile: an accordion inside the drawer, toggled by the button.
+const Dropdown = ({ type, onNavigate }) => {
+  const isMobile = type === "mobile";
+  const [isOpen, setIsOpen] = useState(false);
+  const itemRef = useRef(null);
+  const buttonRef = useRef(null);
+  const menuId = useId();
+
+  useDismiss({
+    isOpen: isOpen && !isMobile,
+    setOpen: setIsOpen,
+    containerRef: itemRef,
+    triggerRef: buttonRef,
+  });
+
+  const closeOnFocusLeave = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+  };
+
+  const handleNavigate = () => {
+    setIsOpen(false);
+    onNavigate?.();
+  };
+
+  const linkClassName = isMobile ? "underlined" : "sideline";
+  const menuClassName = isMobile
+    ? "flex max-h-0 flex-col gap-2 overflow-hidden text-center transition-[max-height,opacity,translate,visibility] group-data-[open=true]:max-h-50"
+    : "absolute left-0 bg-background shadow-sm transition-[opacity,translate,visibility] group-hover:visible group-hover:translate-y-0 group-hover:opacity-100";
+
   return (
     <li
-      id="dropdownTrigger"
-      className={`relative flex flex-col items-center ${
-        type === "mobile" ? "gap-4" : "gap-0"
-      }`}
+      ref={itemRef}
+      data-open={isOpen}
+      onBlur={isMobile ? undefined : closeOnFocusLeave}
+      className={`group relative flex flex-col items-center ${isMobile ? "gap-4" : "gap-0"}`}
     >
-      <div className="flex gap-1 relative cursor-default text-foreground">
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        onClick={() => setIsOpen((open) => !open)}
+        className="relative flex cursor-pointer gap-1 font-sans text-foreground"
+      >
         Otros <DownArrow />
-      </div>
-      <div className="absolute w-16 h-2 -bottom-2"></div>
+      </button>
+      {/* Keeps the hover alive while the pointer moves down to the menu. */}
+      {!isMobile && <div className="absolute -bottom-2 h-2 w-16" />}
       <ul
-        id="dropdown"
-        className={`top-8 rounded pl-2 pr-6 py-1 ${
-          type === "mobile"
-            ? "mobile-dropdown text-center flex flex-col gap-2"
-            : "desktop-dropdown absolute bg-background left-0 shadow-sm"
-        }`}
+        id={menuId}
+        className={`invisible top-8 -translate-y-2.5 rounded py-1 pr-6 pl-2 opacity-0 duration-300 group-data-[open=true]:visible group-data-[open=true]:translate-y-0 group-data-[open=true]:opacity-100 ${menuClassName}`}
       >
         <ListItemLink
-          onClick={onClick}
-          className={type === "mobile" ? "underlined" : "sideline"}
+          onClick={handleNavigate}
+          className={linkClassName}
           href="/blog"
         >
           Blog
         </ListItemLink>
         <ListItemLink
-          onClick={onClick}
-          className={type === "mobile" ? "underlined" : "sideline"}
+          onClick={handleNavigate}
+          className={linkClassName}
           href="/gallery"
         >
           Galería

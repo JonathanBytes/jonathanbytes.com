@@ -4,8 +4,8 @@ import ThemeSwitch from "./theme/ThemeSwitch";
 
 export const DesktopNavBar = ({ className }) => {
   return (
-    <nav className={className}>
-      <ul className={`list-none flex flex-wrap gap-6`}>
+    <nav aria-label="Principal" className={className}>
+      <ul className="flex list-none flex-wrap gap-6">
         <ListItemLink href="/projects" className="underlined">
           Proyectos
         </ListItemLink>
@@ -18,42 +18,33 @@ export const DesktopNavBar = ({ className }) => {
   );
 };
 
-export const MobileNavBar = ({
-  onClick,
-  className,
-  initialUserColors,
-  ...props
-}) => {
+export const MobileNavBar = ({ onNavigate, className, ...props }) => {
   return (
     <nav
-      className={`${className} flex flex-col justify-between`}
       id="primary-navigation"
-      style={{ height: "100%" }}
+      aria-label="Principal"
+      className={`${className} flex h-full flex-col justify-between`}
       {...props}
     >
-      <ul className={`list-none flex flex-col gap-6 items-center`}>
-        <ListItemLink href="/projects" className="underlined" onClick={onClick}>
+      <ul className="flex list-none flex-col items-center gap-6">
+        <ListItemLink
+          href="/projects"
+          className="underlined"
+          onClick={onNavigate}
+        >
           Proyectos
         </ListItemLink>
-        <ListItemLink href="/about" className="underlined" onClick={onClick}>
+        <ListItemLink href="/about" className="underlined" onClick={onNavigate}>
           Sobre mí
         </ListItemLink>
-        <Dropdown type="mobile" onClick={onClick} />
+        <Dropdown type="mobile" onNavigate={onNavigate} />
         <li>
-          <a
-            className="underlined"
-            href="mailto:contacto@jonathanbytes.com"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="underlined" href="mailto:contacto@jonathanbytes.com">
             Contáctame
           </a>
         </li>
       </ul>
-      <ThemeSwitch
-        className="px-4 font-normal"
-        initialUserColors={initialUserColors}
-      />
+      <ThemeSwitch className="px-4 font-normal" />
     </nav>
   );
 };
