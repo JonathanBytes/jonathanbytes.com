@@ -25,7 +25,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className="flex min-h-20 w-full max-w-4xl flex-wrap items-center justify-between px-4 py-4"
+      className="relative z-40 flex min-h-20 w-full max-w-4xl flex-wrap items-center justify-between px-4 py-4"
     >
       <Link href="/" className="flex items-center">
         <MainLogo className="text-xl" />
