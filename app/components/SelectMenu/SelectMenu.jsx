@@ -1,40 +1,28 @@
-"use client";
-
 import styles from "./selectMenu.module.css";
 
-const SelectMenu = ({ onSortingChange }) => {
-  const handleSortingSelectChange = (event) => {
-    onSortingChange?.(event.target.value);
-  };
+const SORT_OPTIONS = [
+  ["recent", "Más reciente primero"],
+  ["old", "Más antiguo primero"],
+  ["titleAscending", "Título (A-Z)"],
+  ["titleDescending", "Título (Z-A)"],
+  ["categoriesAscending", "Categorías (A-Z)"],
+  ["categoriesDescending", "Categorías (Z-A)"],
+];
 
+const SelectMenu = ({ value, onChange }) => {
   return (
-    <div className={`${styles.customSelect} `}>
+    <div className={styles.customSelect}>
       <select
-        className={`${styles.select} py-2 pl-2 pr-8 rounded-lg bg-foreground text-background appearance-none w-full text-sm cursor-pointer relative`}
-        defaultValue="placeholder"
-        onChange={handleSortingSelectChange}
+        aria-label="Ordenar posts"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={`${styles.select} btn w-full cursor-pointer appearance-none py-2 pr-8 pl-2 text-sm`}
       >
-        <option value="placeholder" disabled hidden className={styles.li}>
-          Ordenar por
-        </option>
-        <option value="recent" className={styles.li}>
-          Más reciente primero
-        </option>
-        <option value="old" className={styles.li}>
-          Más antiguo primero
-        </option>
-        <option value="titleAscending" className={styles.li}>
-          Título (A-Z)
-        </option>
-        <option value="titleDescending" className={styles.li}>
-          Título (Z-A)
-        </option>
-        <option value="categoriesAscending" className={styles.li}>
-          Categorías (A-Z)
-        </option>
-        <option value="categoriesDescending" className={styles.li}>
-          Categorías (Z-A)
-        </option>
+        {SORT_OPTIONS.map(([optionValue, label]) => (
+          <option key={optionValue} value={optionValue}>
+            {label}
+          </option>
+        ))}
       </select>
     </div>
   );

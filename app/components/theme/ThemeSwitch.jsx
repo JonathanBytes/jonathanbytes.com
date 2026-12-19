@@ -1,92 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { setCookieColorScheme, setCookieTheme } from "@/lib/userColorsCookies";
-import Computer from "../icons/Computer";
-import Moon from "../icons/Moon";
-import Sun from "../icons/Sun";
-import ThemeSwitchButton from "../theme/ThemeSwitchButton";
+import { Computer, Moon, Sun } from "../Icons";
 import SelectThemeBox from "./SelectThemeBox";
+import ThemeSwitchButton from "./ThemeSwitchButton";
+import {
+  setColorScheme,
+  setTheme,
+  useThemePreferences,
+} from "./useThemePreferences";
 
-const ThemeSwitch = ({ className, initialUserColors }) => {
-  const [theme, setTheme] = useState(initialUserColors.theme);
-  const [colorScheme, setColorScheme] = useState(initialUserColors.colorScheme);
+const THEME_OPTIONS = [
+  { value: "light", label: "Tema claro", Icon: Sun },
+  { value: "dark", label: "Tema oscuro", Icon: Moon },
+  { value: "system", label: "Tema del sistema", Icon: Computer },
+];
 
-  const handleClick = (name) => {
-    setTheme(name);
-    setCookieTheme(name); // Save the theme to cookies
-  };
-
-  const handleColorSchemeChange = (e) => {
-    const newColorScheme = e.target.value;
-    setColorScheme(newColorScheme);
-    setCookieColorScheme(newColorScheme); // Save the color scheme to cookies
-  };
-
-  useEffect(() => {
-    document.body.classList.add(colorScheme);
-  }, [colorScheme]);
-
-  // Remove the dark class from the html element (tailwind darkmode) if the user changes the theme to light
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const handleChange = (e) => {
-      if (e.matches) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    // Cleanup function to remove the event listener when component unmounts
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (theme === "system") {
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-      return document.documentElement.removeAttribute("data-theme");
-    }
-
-    document.documentElement.setAttribute("data-theme", theme);
-    if (theme === "light") {
-      document.documentElement.classList.remove("dark");
-    } else if (theme === "dark") {
-      document.documentElement.classList.add(theme);
-    }
-  }, [theme]);
+const ThemeSwitch = ({ id, hidden, className = "" }) => {
+  const { theme, colorScheme } = useThemePreferences();
 
   return (
     <div
+      id={id}
+      hidden={hidden}
       className={`mx-auto mb-2 flex w-fit flex-col items-center justify-center gap-2 ${className}`}
     >
-      <div className="flex w-fit justify-center gap-1">
-        <ThemeSwitchButton
-          icon={<Sun />}
-          isSelected={theme === "light"}
-          onClick={() => handleClick("light")}
-        />
-        <ThemeSwitchButton
-          icon={<Moon />}
-          isSelected={theme === "dark"}
-          onClick={() => handleClick("dark")}
-        />
-        <ThemeSwitchButton
-          icon={<Computer />}
-          isSelected={theme === "system"}
-          onClick={() => handleClick("system")}
-        />
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would add a border and legend for a three-button group */}
+      <div
+        role="group"
+        aria-label="Modo de color"
+        className="flex w-fit justify-center gap-1"
+      >
+        {THEME_OPTIONS.map(({ value, label, Icon }) => (
+          <ThemeSwitchButton
+            key={value}
+            label={label}
+            isSelected={theme === value}
+            onClick={() => setTheme(value)}
+          >
+            <Icon />
+          </ThemeSwitchButton>
+        ))}
       </div>
-      <SelectThemeBox value={colorScheme} onChange={handleColorSchemeChange} />
+      <SelectThemeBox
+        value={colorScheme}
+        onChange={(event) => setColorScheme(event.target.value)}
+      />
     </div>
   );
 };

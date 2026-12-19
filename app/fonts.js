@@ -12,9 +12,9 @@ export const yeseva = Yeseva_One({
   variable: "--font-yeseva-one",
   display: "swap",
 });
+// Variable font: one file covers every weight used (400, 500, 600, 700).
 export const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "700"],
   display: "swap",
   variable: "--font-montserrat",
 });

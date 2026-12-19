@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BackLink from "../components/BackLink";
 import HeroCustom from "../components/HeroVariant";
 
 export const metadata = {
@@ -7,12 +7,12 @@ export const metadata = {
     "Políticas de privacidad de los servicios relacionados a los dispositivos Climaware desarrollados por JonathanBytes",
 };
 
-export default function About() {
+export default function PrivacyPolicy() {
   return (
     <>
       <HeroCustom
-        title={"Política de privacidad"}
-        className="text-foreground h-[150px]"
+        title="Política de privacidad"
+        className="h-[150px] text-foreground"
       />
       <main>
         <article>
@@ -130,11 +130,7 @@ export default function About() {
             </p>
           </section>
         </article>
-        <p />
-        <Link href="/" className="btn">
-          Volver
-        </Link>
-        <p />
+        <BackLink />
       </main>
     </>
   );

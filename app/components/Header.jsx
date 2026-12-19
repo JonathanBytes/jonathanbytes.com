@@ -1,64 +1,73 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Hamburguer, MainLogo } from "./Icons";
 import { DesktopNavBar, MobileNavBar } from "./NavBar";
 import ThemeSwitchDesktop from "./theme/ThemeSwitchDesktop";
+import { useDismiss } from "./useDismiss";
 
-export default function Header({ initialUserColors }) {
+export default function Header() {
   const [isMobileNavVisible, setIsMobileNavVisible] = useState(false);
+  const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const closeMobileNav = () => setIsMobileNavVisible(false);
 
-  const handleToggle = () => {
-    setIsMobileNavVisible(!isMobileNavVisible);
-  };
+  // The backdrop covers everything outside the header, so in practice this
+  // adds Escape to close the drawer and return focus to the menu button.
+  useDismiss({
+    isOpen: isMobileNavVisible,
+    setOpen: setIsMobileNavVisible,
+    containerRef: headerRef,
+    triggerRef: menuButtonRef,
+  });
 
   return (
-    <header className="flex justify-between align-center items-center flex-wrap w-full max-w-4xl px-4 py-4 min-h-20">
-      <Link href="/" className="flex items-center flex-start">
+    <header
+      ref={headerRef}
+      className="relative z-40 flex min-h-20 w-full max-w-4xl flex-wrap items-center justify-between px-4 py-4"
+    >
+      <Link href="/" className="flex items-center">
         <MainLogo className="text-xl" />
       </Link>
 
-      <DesktopNavBar className="hidden md:flex items-center" />
-      <div className="hidden md:flex gap-2 items-center">
-        <ThemeSwitchDesktop userColors={initialUserColors} />
-        <a
-          className="bg-foreground text-background font-mono px-3 py-1 rounded-md"
-          href="mailto:contacto@jonathanbytes.com"
-          target="_blank"
-          rel="noreferrer"
-        >
+      <DesktopNavBar className="hidden items-center md:flex" />
+      <div className="hidden items-center gap-2 md:flex">
+        <ThemeSwitchDesktop />
+        <a className="btn" href="mailto:contacto@jonathanbytes.com">
           Contáctame
         </a>
       </div>
 
-      {/* Mobile nav backdrop */}
+      {/* Before the drawer, so Tab moves from the button into the open menu. */}
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className={`hamburger-menu-btn z-30 flex aspect-square w-10 cursor-pointer items-center justify-center overflow-hidden border-0 bg-transparent p-0 md:hidden ${
+          isMobileNavVisible ? "fixed top-5 right-4" : ""
+        }`}
+        onClick={() => setIsMobileNavVisible((visible) => !visible)}
+        aria-controls="primary-navigation"
+        aria-expanded={isMobileNavVisible}
+      >
+        <Hamburguer />
+        <span className="sr-only">Menú</span>
+      </button>
+
       {isMobileNavVisible && (
         <div
-          className="fixed inset-0 bg-black/40 z-10 md:hidden"
-          onClick={handleToggle}
+          className="fixed inset-0 z-10 bg-black/40 md:hidden"
+          onClick={closeMobileNav}
           aria-hidden="true"
         />
       )}
 
       <MobileNavBar
-        className="mobile-nav md:hidden text-xl font-bold fixed top-0 right-0 min-w-40 bg-background/95 backdrop-blur-xs z-20 pt-20"
+        className="mobile-nav fixed top-0 right-0 z-20 min-w-40 bg-background/95 pt-20 text-xl font-bold backdrop-blur-xs md:hidden"
         data-visible={isMobileNavVisible}
-        initialUserColors={initialUserColors}
-        onClick={handleToggle}
+        inert={!isMobileNavVisible}
+        onNavigate={closeMobileNav}
       />
-      <button
-        type="button"
-        className={`hamburger-menu-btn bg-transparent p-0 border-0 w-10 aspect-square md:hidden overflow-hidden cursor-pointer flex items-center justify-center z-30 ${
-          isMobileNavVisible ? "fixed top-5 right-4" : ""
-        }`}
-        onClick={handleToggle}
-        aria-controls="primary-navigation"
-        aria-expanded={isMobileNavVisible}
-      >
-        <Hamburguer />
-        <span className="sr-only">Menu</span>
-      </button>
     </header>
   );
 }

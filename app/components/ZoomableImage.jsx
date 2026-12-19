@@ -80,8 +80,8 @@ export default function ZoomableImage({ src, alt, className = "", ...props }) {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    aria-hidden="true"
                   >
-                    <title>Close</title>
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
@@ -91,8 +91,7 @@ export default function ZoomableImage({ src, alt, className = "", ...props }) {
                   alt={alt}
                   {...props}
                   className="rounded-xl shadow-2xl w-auto h-auto max-w-[90vw] max-h-[85vh] object-contain"
-                  quality={100}
-                  priority
+                  loading="eager"
                   sizes="90vw"
                 />
               </div>

@@ -9,7 +9,7 @@
     "description": "This is another markdown Cheatsheet on the blog its source from https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet",
     "categories": ["code"],
     "authors": { "name": "Jonathan Cardona Ramírez" },
-    "readTime": { "minutes": 6, "words": 1862, "text": "6 min de lectura" },
+    "readTime": { "minutes": 6, "words": 1828, "text": "6 min de lectura" },
     "slug": "another-markdown-cheatsheet"
   },
   {
@@ -24,7 +24,7 @@
     "authors": { "name": "Jonathan Cardona Ramírez" },
     "readTime": {
       "minutes": 0,
-      "words": 66,
+      "words": 32,
       "text": "menos de un minuto leyendo"
     },
     "slug": "davinchostyle"
@@ -41,7 +41,7 @@
     "authors": { "name": "Jonathan Cardona Ramírez" },
     "readTime": {
       "minutes": 0,
-      "words": 40,
+      "words": 6,
       "text": "menos de un minuto leyendo"
     },
     "slug": "first"
@@ -58,7 +58,7 @@
     "authors": { "name": "Jonathan Cardona Ramírez" },
     "readTime": {
       "minutes": 0,
-      "words": 51,
+      "words": 17,
       "text": "menos de un minuto leyendo"
     },
     "slug": "fourth"
@@ -75,7 +75,7 @@
     "authors": { "name": "Jonathan Cardona Ramírez" },
     "readTime": {
       "minutes": 1,
-      "words": 197,
+      "words": 163,
       "text": "menos de un minuto leyendo"
     },
     "slug": "nuevopost"
@@ -92,7 +92,7 @@
     "authors": { "name": "Jonathan Cardona Ramírez" },
     "readTime": {
       "minutes": 0,
-      "words": 44,
+      "words": 10,
       "text": "menos de un minuto leyendo"
     },
     "slug": "second"
@@ -109,7 +109,7 @@
     "authors": { "name": "Jonathan Cardona Ramírez" },
     "readTime": {
       "minutes": 1,
-      "words": 355,
+      "words": 321,
       "text": "menos de un minuto leyendo"
     },
     "slug": "third"

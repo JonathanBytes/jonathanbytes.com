@@ -1,18 +1,23 @@
+import BackLink from "./components/BackLink";
+
 export const metadata = {
-  title: "Not found (404)",
-  description: "Not found page, error 404",
+  title: "No encontrado (404)",
+  description: "Página no encontrada, error 404.",
 };
 
-export default function RootLayout() {
+export default function NotFound() {
   return (
     <main>
-      <h1 className="text-[40vw] md:text-[24rem] flex justify-center items-center gap-4 font-bold leading-none">
+      <h1 className="flex items-center justify-center gap-4 font-bold text-[40vw] leading-none md:text-[24rem]">
         <span className="font-serif">4</span>
         <span className="font-mono text-primary">0</span>
         <span className="font-sans">4</span>
       </h1>
-      <h2 className="font-serif text-4xl font-bold"> ¡Lo sientoooo! 😭</h2>
+      <h2 className="my-4 text-center font-bold font-serif text-4xl">
+        ¡Lo sientoooo! 😭
+      </h2>
       <p>La página que intentas acceder no existe...</p>
+      <BackLink />
     </main>
   );
 }

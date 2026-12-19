@@ -1,3 +1,4 @@
+// Icons are decorative: the link or button around them carries the label.
 const Icon = ({ viewBox, children, className = "" }) => {
   return (
     <svg
@@ -7,8 +8,8 @@ const Icon = ({ viewBox, children, className = "" }) => {
       fill="currentColor"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
+      aria-hidden="true"
     >
-      <title>SVG Icon</title>
       {children}
     </svg>
   );
@@ -89,8 +90,8 @@ export const DownArrow = () => {
       className="w-3 fill-foreground"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 600 600"
+      aria-hidden="true"
     >
-      <title>Downarrow</title>
       <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" />
     </svg>
   );
@@ -104,8 +105,8 @@ export const Hamburguer = () => {
       className="hamburger"
       viewBox="-10 -10 120 120"
       width="40"
+      aria-hidden="true"
     >
-      <title>Hamburger Menu</title>
       <path
         className="line"
         strokeWidth="6"
@@ -136,8 +137,8 @@ export const Hearth = ({ className }) => {
       width="48"
       height="48"
       className={`transition-colors duration-200 ${className}`}
+      aria-hidden="true"
     >
-      <title>Heart</title>
       <path
         d="M12 7.69431C10 2.99988 3 3.49988 3 9.49991C3 15.4999 12 20.5001 12 20.5001C12 20.5001 21 15.4999 21 9.49991C21 3.49988 14 2.99988 12 7.69431Z"
         strokeWidth="2"
@@ -148,9 +149,10 @@ export const Hearth = ({ className }) => {
   );
 };
 
-export const Moon = () => {
+export const Moon = ({ className }) => {
   return (
     <svg
+      className={className}
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
@@ -158,16 +160,17 @@ export const Moon = () => {
     >
       <path
         fillRule="evenodd"
-        d="M11.7 2a10 10 0 1 0 9.8 13.3 1 1 0 0 0-1-1.3H20a8 8 0 0 1-7.6-10.6l.1-.4a1 1 0 0 0-.8-1Z"
+        d="M11.675 2.015a.998.998 0 0 0-.403.011C6.09 2.4 2 6.722 2 12c0 5.523 4.477 10 10 10 4.356 0 8.058-2.784 9.43-6.667a1 1 0 0 0-1.02-1.33c-.08.006-.105.005-.127.005h-.001l-.028-.002A5.227 5.227 0 0 0 20 14a8 8 0 0 1-8-8c0-.952.121-1.752.404-2.558a.996.996 0 0 0 .096-.428V3a1 1 0 0 0-.825-.985Z"
         clipRule="evenodd"
       />
     </svg>
   );
 };
 
-export const Sun = () => {
+export const Sun = ({ className }) => {
   return (
     <svg
+      className={className}
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
@@ -175,16 +178,17 @@ export const Sun = () => {
     >
       <path
         fillRule="evenodd"
-        d="M13 3a1 1 0 1 0-2 0v2a1 1 0 1 0 2 0V3ZM6.3 5A1 1 0 0 0 5 6.2l1.4 1.5a1 1 0 0 0 1.5-1.5L6.3 5Zm12.8 1.3A1 1 0 0 0 17.7 5l-1.5 1.4a1 1 0 0 0 1.5 1.5L19 6.3ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-9 4a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2H3Zm16 0a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2h-2ZM7.8 17.7a1 1 0 1 0-1.5-1.5L5 17.7A1 1 0 1 0 6.3 19l1.5-1.4Zm9.9-1.5a1 1 0 0 0-1.5 1.5l1.5 1.4a1 1 0 0 0 1.4-1.4l-1.4-1.5ZM13 19a1 1 0 1 0-2 0v2a1 1 0 1 0 2 0v-2Z"
+        d="M13 3a1 1 0 1 0-2 0v2a1 1 0 1 0 2 0V3ZM6.343 4.929A1 1 0 0 0 4.93 6.343l1.414 1.414a1 1 0 0 0 1.414-1.414L6.343 4.929Zm12.728 1.414a1 1 0 0 0-1.414-1.414l-1.414 1.414a1 1 0 0 0 1.414 1.414l1.414-1.414ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-9 4a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2H3Zm16 0a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2h-2ZM7.757 17.657a1 1 0 1 0-1.414-1.414l-1.414 1.414a1 1 0 1 0 1.414 1.414l1.414-1.414Zm9.9-1.414a1 1 0 0 0-1.414 1.414l1.414 1.414a1 1 0 0 0 1.414-1.414l-1.414-1.414ZM13 19a1 1 0 1 0-2 0v2a1 1 0 1 0 2 0v-2Z"
         clipRule="evenodd"
       />
     </svg>
   );
 };
 
-export const System = () => {
+export const Computer = ({ className }) => {
   return (
     <svg
+      className={className}
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
@@ -195,7 +199,7 @@ export const System = () => {
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth="2"
-        d="M12 15v5m-3 0h6M4 11h16M5 15h14c.6 0 1-.4 1-1V5c0-.6-.4-1-1-1H5a1 1 0 0 0-1 1v9c0 .6.4 1 1 1Z"
+        d="M12 15v5m-3 0h6M4 11h16M5 15h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1Z"
       />
     </svg>
   );

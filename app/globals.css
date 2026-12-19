@@ -3,68 +3,39 @@
 @import "./css/themes.css";
 @import "./css/prism-classes.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* `data-theme` on <html> holds the resolved mode, set by the theme script. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/*
+  The palette is swapped at runtime by app/css/themes.css. These defaults
+  (Gruvbox light) register the color utilities and apply when no palette
+  attribute is present.
+*/
 @theme {
   --font-mono: var(--font-ibm);
   --font-sans: var(--font-montserrat);
   --font-serif: var(--font-yeseva-one);
 
-  --color-foreground: rgb(from var(--color-foreground) r g b);
-  --color-background: rgb(from var(--color-background) r g b);
-  --color-primary: rgb(from var(--color-primary) r g b);
-  --color-secondary: rgb(from var(--color-secondary) r g b);
-  --color-accent: rgb(from var(--color-accent) r g b);
-  --color-altbg: rgb(from var(--color-altbg) r g b);
+  --color-foreground: var(--gruvbox-light-color-foreground);
+  --color-background: var(--gruvbox-light-color-background);
+  --color-primary: var(--gruvbox-light-color-primary);
+  --color-secondary: var(--gruvbox-light-color-secondary);
+  --color-accent: var(--gruvbox-light-color-accent);
+  --color-altbg: var(--gruvbox-light-color-altbg);
 }
-
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 
 @layer base {
   :root {
     --animation-duration: 200ms;
-    /* Pill colors - global scope */
-    --black: #282828;
-    --red: #fb4934;
-    --altred: #cc241d;
-    --yellow: #fabd2f;
-    --altyellow: #d79921;
-    --blue: #83a598;
-    --altblue: #458588;
-    --green: #b8bb26;
-    --altgreen: #98971a;
-    --aqua: #8ec07c;
-    --altaqua: #689d6a;
-    --orange: #fe8019;
-    --altorange: #d65d0e;
-    --white: #fff;
-    --white2: #f9f5d7;
-    --white3: #fbf1c7;
-    --white4: #d5c4a1;
-    --purple: #d3869b;
-    --altpurple: #b16286;
-    --gray: #928374;
-    --gray2: #7c6f64;
   }
 
   html {
-    /* Correct colors to unstyled elements */
-    color-scheme: dark light;
+    /* Colors for form controls and scrollbars */
+    color-scheme: light;
   }
 
   [data-theme="dark"] {
     color-scheme: dark;
-  }
-
-  [data-theme="light"] {
-    color-scheme: light;
   }
 
   body {
@@ -206,24 +177,20 @@
     color: var(--color-primary);
   }
 
-  /* Estilo para los títulos */
-  main h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    text-align: center;
-    font-family: var(--font-montserrat);
-    font-weight: 500;
-    margin: 1rem 0;
-  }
-
+  /* Page titles */
   main h1 {
+    text-align: center;
     font-family: var(--font-yeseva-one);
+    font-weight: 500;
     font-size: 3rem;
     margin: 2rem 0;
     word-wrap: break-word;
+  }
+
+  /* Headings in posts and documents; components style their own headings. */
+  article :is(h2, h3, h4, h5, h6) {
+    font-weight: 500;
+    margin: 1rem 0;
   }
 
   article h1 {
@@ -287,15 +254,6 @@
     content: "";
   }
 
-  #pill a {
-    color: var(--color-background);
-    font-weight: 400;
-  }
-
-  #pill a::after {
-    content: "";
-  }
-
   main {
     width: 100%;
     max-width: 72rem;
@@ -310,7 +268,9 @@
     width: 100%;
   }
 
-  main p {
+  /* Running text; paragraphs inside components are styled by the component. */
+  main > p,
+  article p {
     font-size: 1.125rem;
     width: 100%;
     max-width: 50rem;
@@ -319,42 +279,6 @@
 
   button {
     font-family: var(--font-ibm);
-  }
-
-  /* Desktop dropdown - overlay, doesn't affect layout */
-  #dropdown.desktop-dropdown {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px);
-    transition:
-      opacity 0.3s ease,
-      visibility 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  #dropdownTrigger:hover #dropdown.desktop-dropdown {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  /* Mobile dropdown - affects layout when visible with enter/exit animations */
-  #dropdown.mobile-dropdown {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transform: translateY(-10px);
-    transition:
-      max-height 0.3s ease,
-      opacity 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  #dropdownTrigger:hover #dropdown.mobile-dropdown {
-    max-height: 200px;
-    /* Adjust based on your content height */
-    opacity: 1;
-    transform: translateY(0);
   }
 
   .hamburger-menu-btn {

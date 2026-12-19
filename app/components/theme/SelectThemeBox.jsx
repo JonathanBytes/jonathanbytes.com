@@ -1,9 +1,10 @@
 const SelectThemeBox = ({ value, onChange }) => {
   return (
     <select
+      aria-label="Paleta de colores"
       value={value}
       onChange={onChange}
-      className="text-center h-8 cursor-pointer rounded-lg bg-foreground px-2 py-1 text-background transition-opacity hover:opacity-80"
+      className="btn h-8 cursor-pointer px-2 text-center"
     >
       <option value="gruvbox">Gruvbox &#x1F39E;</option>
       <option value="catppuccin">Catppuccin &#x1F431;</option>

@@ -1,12 +1,14 @@
-const ThemeSwitchButton = ({ children, onClick, isSelected, icon }) => {
+const ThemeSwitchButton = ({ children, label, isSelected, onClick }) => {
   return (
     <button
       type="button"
-      className={`inline-flex aspect-square h-8 w-8 items-center justify-center rounded-md bg-foreground p-1 text-background hover:transition-colors hover:duration-300 
-                  ${isSelected ? "bg-primary" : "hover:bg-accent"} `}
+      aria-label={label}
+      title={label}
+      aria-pressed={isSelected}
+      className="btn inline-flex size-8 items-center justify-center p-1 hover:bg-accent aria-pressed:bg-primary"
       onClick={onClick}
     >
-      {icon} {children}
+      {children}
     </button>
   );
 };

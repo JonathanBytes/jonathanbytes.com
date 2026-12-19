@@ -10,7 +10,6 @@ export const metadata = {
 
 const repoData = {
   name: "ambient-sensor-esp-web",
-  html_url: "#",
   homepage: "https://climaware.jonathanbytes.com",
   description:
     "Web dashboard for Climaware, an IoT environmental monitoring system using ESP32 and Firebase.",
@@ -30,9 +29,9 @@ const repoData = {
 export default async function ClimawarePage() {
   // const repoData = await getGithubRepo("ambient-sensor-esp-web");
   return (
-    <main>
+    <>
       <ShowcaseHero repo={repoData} customName={"Climaware"} />
-      <p>
+      <p lang="en">
         Climaware is a comprehensive IoT environmental monitoring solution that
         combines custom hardware with a powerful web dashboard. It provides
         real-time tracking of temperature and humidity through ESP32-based
@@ -40,9 +39,10 @@ export default async function ClimawarePage() {
         visualization for informed decision-making.
       </p>
       <a
-        href={repoData?.homepage || "#"}
+        href={repoData.homepage}
         target="_blank"
         rel="noopener noreferrer"
+        lang="en"
         className="w-full md:w-2/3 block mx-auto my-12"
       >
         <Image
@@ -50,18 +50,18 @@ export default async function ClimawarePage() {
           alt="Climaware Dashboard"
           width={944}
           height={500}
-          className="rounded-2xl border border-[var(--color-altbg)] grayscale-[80%] hover:grayscale-0 transition-all duration-500 shadow-xl"
+          className="rounded-2xl border border-altbg grayscale-[80%] hover:grayscale-0 transition-all duration-500 shadow-xl"
         />
       </a>
 
-      <div className="space-y-24 max-w-4xl mx-auto">
+      <div lang="en" className="space-y-24 max-w-4xl mx-auto">
         {/* Real-time Monitoring Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Real-Time Monitoring
             </h2>
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
+            <div className="space-y-4 text-lg/normal text-foreground opacity-90">
               <p>
                 <strong>Live Data Updates:</strong> Monitor temperature and
                 humidity in real-time through an intuitive dashboard powered by
@@ -79,7 +79,7 @@ export default async function ClimawarePage() {
               </p>
             </div>
           </div>
-          <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/climaware-charts.webp"
               alt="Real-time Charts"
@@ -93,10 +93,10 @@ export default async function ClimawarePage() {
         {/* Hardware Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center md:flex-row-reverse">
           <div className="md:order-2 space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Custom IoT Hardware
             </h2>
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
+            <div className="space-y-4 text-lg/normal text-foreground opacity-90">
               <p>
                 <strong>ESP32 Microcontroller:</strong> Powered by the versatile
                 ESP32 platform, providing WiFi connectivity and reliable
@@ -114,7 +114,7 @@ export default async function ClimawarePage() {
               </p>
             </div>
           </div>
-          <div className="md:order-1 rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="md:order-1 rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/climaware-prototype.webp"
               alt="Climaware Prototype"
@@ -128,10 +128,10 @@ export default async function ClimawarePage() {
         {/* Data Visualization Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Interactive Data Visualization
             </h2>
-            <ul className="list-disc pl-5 space-y-2 text-[var(--color-foreground)] opacity-90">
+            <ul className="list-disc pl-5 space-y-2 text-foreground opacity-90">
               <li>Historical trend analysis with interactive charts</li>
               <li>Customizable time ranges for data exploration</li>
               <li>Temperature and humidity correlation views</li>
@@ -139,7 +139,7 @@ export default async function ClimawarePage() {
               <li>Responsive design for desktop and mobile monitoring</li>
             </ul>
           </div>
-          <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/climaware-login.webp"
               alt="Dashboard Login"
@@ -153,10 +153,10 @@ export default async function ClimawarePage() {
         {/* Device Management Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center md:flex-row-reverse">
           <div className="md:order-2 space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Device Management
             </h2>
-            <div className="space-y-4 text-[var(--color-foreground)] opacity-90">
+            <div className="space-y-4 text-lg/normal text-foreground opacity-90">
               <p>
                 <strong>Easy Setup:</strong> Streamlined device registration
                 process with QR code support for quick sensor deployment.
@@ -172,7 +172,7 @@ export default async function ClimawarePage() {
               </p>
             </div>
           </div>
-          <div className="md:order-1 rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="md:order-1 rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/climaware-new-device.webp"
               alt="Add New Device"
@@ -186,10 +186,10 @@ export default async function ClimawarePage() {
         {/* Notifications Section */}
         <section className="grid md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+            <h2 className="text-3xl font-bold text-primary text-center">
               Smart Notifications
             </h2>
-            <ul className="list-disc pl-5 space-y-2 text-[var(--color-foreground)] opacity-90">
+            <ul className="list-disc pl-5 space-y-2 text-foreground opacity-90">
               <li>WhatsApp integration for instant alerts</li>
               <li>Customizable threshold settings per device</li>
               <li>Temperature and humidity limit notifications</li>
@@ -197,7 +197,7 @@ export default async function ClimawarePage() {
               <li>Daily summary reports</li>
             </ul>
           </div>
-          <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+          <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
             <ZoomableImage
               src="/assets/projects/climaware-whatsapp-notifications.webp"
               alt="WhatsApp Notifications"
@@ -209,17 +209,17 @@ export default async function ClimawarePage() {
         </section>
 
         {/* Technical Details Section */}
-        <section className="bg-[var(--color-altbg)] rounded-2xl p-8 space-y-6">
-          <h2 className="text-3xl font-bold text-[var(--color-primary)]">
+        <section className="bg-altbg rounded-2xl p-8 space-y-6">
+          <h2 className="text-3xl font-bold text-primary text-center">
             Technical Specifications
           </h2>
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Frontend
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>React with TypeScript</li>
                 <li>Next.js for server-side rendering</li>
                 <li>Tailwind CSS for styling</li>
@@ -229,10 +229,10 @@ export default async function ClimawarePage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Backend & Infrastructure
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>Firebase Realtime Database</li>
                 <li>Firebase Authentication</li>
                 <li>Cloud Functions for notifications</li>
@@ -241,10 +241,10 @@ export default async function ClimawarePage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Hardware
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>ESP32 Development Board</li>
                 <li>DHT22 Temperature/Humidity Sensor</li>
                 <li>Custom 3D-printed enclosure</li>
@@ -254,10 +254,10 @@ export default async function ClimawarePage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Features
               </h3>
-              <ul className="list-disc pl-5 space-y-1 text-[var(--color-foreground)] opacity-90">
+              <ul className="list-disc pl-5 space-y-1 text-foreground opacity-90">
                 <li>Real-time data synchronization</li>
                 <li>Historical data analysis</li>
                 <li>Multi-device management</li>
@@ -270,11 +270,11 @@ export default async function ClimawarePage() {
 
         {/* Hardware Images Grid */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-bold text-[var(--color-primary)] text-center">
+          <h2 className="text-3xl font-bold text-primary text-center">
             Hardware Gallery
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+            <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
               <ZoomableImage
                 src="/assets/projects/climaware-prototype-on.webp"
                 alt="Prototype in Operation"
@@ -283,7 +283,7 @@ export default async function ClimawarePage() {
                 className="w-full h-auto"
               />
             </div>
-            <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+            <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
               <ZoomableImage
                 src="/assets/projects/climaware-prototype-inside.webp"
                 alt="Internal Components"
@@ -292,7 +292,7 @@ export default async function ClimawarePage() {
                 className="w-full h-auto"
               />
             </div>
-            <div className="rounded-xl overflow-hidden border border-[var(--color-altbg)] shadow-lg">
+            <div className="rounded-xl overflow-hidden border border-altbg shadow-lg">
               <ZoomableImage
                 src="/assets/projects/climaware-3d-model.webp"
                 alt="3D Model Design"
@@ -306,45 +306,45 @@ export default async function ClimawarePage() {
 
         {/* Use Cases Section */}
         <section className="space-y-6">
-          <h2 className="text-3xl font-bold text-[var(--color-primary)] text-center">
+          <h2 className="text-3xl font-bold text-primary text-center">
             Use Cases
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Home Monitoring
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Track indoor climate conditions to optimize comfort, prevent
                 mold growth, and ensure ideal conditions for houseplants and
                 electronics.
               </p>
             </div>
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Industrial Applications
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Monitor warehouses, server rooms, and manufacturing facilities
                 where environmental control is critical for product quality and
                 equipment longevity.
               </p>
             </div>
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Climate Research
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Deploy multiple sensors for environmental studies, collecting
                 long-term data on temperature and humidity patterns across
                 different locations.
               </p>
             </div>
-            <div className="bg-[var(--color-altbg)] rounded-xl p-6 space-y-3">
-              <h3 className="text-xl font-semibold text-[var(--color-primary)]">
+            <div className="bg-altbg rounded-xl p-6 space-y-3">
+              <h3 className="text-xl font-semibold text-primary text-center">
                 Agriculture & Greenhouses
               </h3>
-              <p className="text-[var(--color-foreground)] opacity-90">
+              <p className="text-lg/normal text-foreground opacity-90">
                 Maintain optimal growing conditions by monitoring and receiving
                 alerts when environmental parameters deviate from ideal ranges.
               </p>
@@ -352,6 +352,6 @@ export default async function ClimawarePage() {
           </div>
         </section>
       </div>
-    </main>
+    </>
   );
 }

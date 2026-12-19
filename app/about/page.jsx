@@ -1,9 +1,10 @@
-import Link from "next/link";
+import BackLink from "../components/BackLink";
 import HeroCustom from "../components/HeroVariant";
 
 export const metadata = {
-  title: "About",
-  description: "About JonathanBytes",
+  title: "Sobre mí",
+  description:
+    "Quién es Jonathan Cardona: ingeniero físico curioso, apasionado por la música, la tecnología y la naturaleza.",
 };
 
 const StyledParagraph = ({ children }) => (
@@ -14,10 +15,10 @@ export default function About() {
   return (
     <>
       <HeroCustom
-        title={"Sobre mí"}
-        content={"It's story time!"}
-        className="text-background dark:text-foreground"
-        heroBGSrc={"/assets/interior.webp"}
+        title="Sobre mí"
+        content={<span lang="en">It's story time!</span>}
+        imageSrc="/assets/interior.webp"
+        className="h-[60vh] text-background dark:text-foreground"
       />
       <main className="max-w-[75ch]">
         <StyledParagraph>
@@ -45,9 +46,7 @@ export default function About() {
           destacar, intento seguir creciendo, aprendiendo y aportando en lo que
           pueda.
         </StyledParagraph>
-        <Link href="/" className="btn mt-12">
-          Volver
-        </Link>
+        <BackLink />
       </main>
     </>
   );

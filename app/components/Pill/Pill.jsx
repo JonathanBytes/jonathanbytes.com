@@ -1,22 +1,19 @@
 import Link from "next/link";
 import categories from "@/data/categories.json";
 
-function Pill(props) {
-  const categoryColor = categories[props.category]?.color;
+function Pill({ category }) {
+  const { color = "green", display } = categories[category] ?? {};
   return (
     <div
-      className="shadow-md ml-2 px-2.5 py-1 w-fit rounded-full inline-flex"
-      id="pill"
-      style={{
-        backgroundColor: `var(--${categoryColor || "green"})`,
-      }}
+      className="ml-2 inline-flex w-fit rounded-full px-2.5 py-1 shadow-md"
+      style={{ backgroundColor: `var(--${color})` }}
     >
       <Link
-        title={`Ir a la sección de ${categories[props.category]?.display}`}
-        className="text-xs font-sans"
-        href={`/blog/category/${props.category}`}
+        title={`Ir a la sección de ${display}`}
+        className="font-sans text-xs font-normal text-background after:content-none"
+        href={`/blog/category/${category}`}
       >
-        {categories[props.category]?.display}
+        {display}
       </Link>
     </div>
   );
